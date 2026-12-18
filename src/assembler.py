@@ -79,7 +79,7 @@ def translate_instruction(raw_instr, line_number):
         }
 
     if op_name == "gt":
-        if not {"b", "c", "d"}.inside(raw_instr):
+        if not {"b", "c", "d"}.issubset(raw_instr):
             raise ValueError(f"Для '{op_name}' нужны поля 'b', 'c' "
                              "и 'd' (инструкция #{line_number})")
         return {

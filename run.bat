@@ -1,3 +1,3 @@
-python src/assembler.py tests/copy_array.json copy_array.bin --test
-python src/interpreter.py copy_array.bin dump.json 200:215
+python src/assembler.py tests/test_gt.json test_gt.bin --test
+python src/interpreter.py test_gt.bin dump_gt.json 310:313
 pause

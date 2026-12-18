@@ -1,0 +1,16 @@
+[
+  {"op": "load_const", "value": 50, "addr": 300},
+  {"op": "load_const", "value": 20, "addr": 301},
+  {"op": "load_const", "value": 310, "addr": 302},
+  {"op": "gt", "b": 300, "c": 301, "d": 302},
+
+  {"op": "load_const", "value": 15, "addr": 303},
+  {"op": "load_const", "value": 40, "addr": 304},
+  {"op": "load_const", "value": 311, "addr": 305},
+  {"op": "gt", "b": 303, "c": 304, "d": 305},
+
+  {"op": "load_const", "value": 25, "addr": 306},
+  {"op": "load_const", "value": 25, "addr": 307},
+  {"op": "load_const", "value": 312, "addr": 308},
+  {"op": "gt", "b": 306, "c": 307, "d": 308}
+]

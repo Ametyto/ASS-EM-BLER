@@ -6,38 +6,49 @@ import sys
 MEMORY_SIZE = 2048
 
 INSTRUCTION_SPECS = {
-    53: {"name": "load_const", "size": 5, "fields": [
-        ("A", 0, 6), ("B", 6, 19), ("C", 25, 11)
-        ]},
-    6: {"name": "read_mem", "size": 4, "fields": [
-        ("A", 0, 6), ("B", 6, 11), ("C", 17, 11)
-        ]},
-    41: {"name": "write_mem", "size": 4, "fields": [
-        ("A", 0, 6), ("B", 6, 11), ("C", 17, 11)
-        ]},
-    29: {"name": "gt", "size": 5, "fields": [
-        ("A", 0, 6), ("B", 6, 11), ("C", 17, 11), ("D", 28, 11)
-        ]},
+    53: {
+        "name": "load_const",
+        "size": 5,
+        "fields": [("A", 0, 6), ("B", 6, 19), ("C", 25, 11)],
+    },
+    6: {
+        "name": "read_mem",
+        "size": 4,
+        "fields": [("A", 0, 6), ("B", 6, 11), ("C", 17, 11)],
+    },
+    41: {
+        "name": "write_mem",
+        "size": 4,
+        "fields": [("A", 0, 6), ("B", 6, 11), ("C", 17, 11)],
+    },
+    29: {
+        "name": "gt",
+        "size": 5,
+        "fields": [("A", 0, 6), ("B", 6, 11), ("C", 17, 11), ("D", 28, 11)],
+    },
 }
 
 
 def parse_range(range_str):
     parts = range_str.split(":", 1)
     if len(parts) != 2:
-        raise ValueError("Диапазон адресов должен иметь формат"
-                         " 'начало:конец', например '0:50'")
+        raise ValueError(
+            "Диапазон адресов должен иметь формат 'начало:конец', "
+            "например '0:50'"
+        )
     start = int(parts[0])
     end = int(parts[1])
     if start < 0 or end < start or end > MEMORY_SIZE:
-        raise ValueError(f"Некорректный диапазон адресов '{range_str}' "
-                         "для памяти размера {MEMORY_SIZE}")
+        raise ValueError(
+            f"Некорректный диапазон адресов '{range_str}' "
+            f"для памяти размера {MEMORY_SIZE}"
+        )
     return start, end
 
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
-        description="Интерпретатор для УВМ (Этап 3: цикл интерпретации "
-        "и операции с памятью)"
+        description="Интерпретатор для УВМ (Этап 4: АЛУ и команда '>')"
     )
     parser.add_argument(
         "program_path",
@@ -49,31 +60,33 @@ def parse_args(argv=None):
     )
     parser.add_argument(
         "memory_range",
-        help="Диапазон адресов памяти для дампа в формате"
-        " 'start:end' (например, '0:64')",
+        help="Диапазон адресов памяти для дампа в формате "
+        "'start:end' (например, '0:64')",
     )
     return parser.parse_args(argv)
 
 
 def decode_instruction(data, offset):
     if offset >= len(data):
-        raise ValueError(f"Выход за пределы буфера программы по "
-                         "смещению {offset}")
+        raise ValueError(
+            f"Выход за пределы буфера программы по смещению {offset}"
+        )
 
     first_byte = data[offset]
     opcode = first_byte & 0x3F
 
     if opcode not in INSTRUCTION_SPECS:
-        raise ValueError(f"Неизвестный код операции {opcode} "
-                         "по смещению {offset}")
+        raise ValueError(
+            f"Неизвестный код операции {opcode} по смещению {offset}"
+        )
 
     spec = INSTRUCTION_SPECS[opcode]
     size = spec["size"]
 
     if offset + size > len(data):
         raise ValueError(
-            f"Недостаточно байт для команды {spec['name']} (код "
-            "{opcode}) по смещению {offset}"
+            f"Недостаточно байт для команды {spec['name']} "
+            f"(код {opcode}) по смещению {offset}"
         )
 
     raw_bytes = data[offset : offset + size]
@@ -89,8 +102,10 @@ def decode_instruction(data, offset):
 
 def check_addr(addr, memory_size):
     if addr < 0 or addr >= memory_size:
-        raise ValueError(f"Адрес {addr} выходит за пределы памяти"
-                         " (0..{memory_size - 1})")
+        raise ValueError(
+            f"Адрес {addr} выходит за пределы памяти "
+            f"(0..{memory_size - 1})"
+        )
 
 
 def execute_instruction(instr, memory):
@@ -124,7 +139,19 @@ def execute_instruction(instr, memory):
         return
 
     if opcode == 29:
-        raise NotImplementedError("Команда '>' будет реализована на Этапе 4")
+        addr_left = instr["B"]
+        addr_right = instr["C"]
+        addr_result_ptr = instr["D"]
+        check_addr(addr_left, len(memory))
+        check_addr(addr_right, len(memory))
+        check_addr(addr_result_ptr, len(memory))
+        target_addr = memory[addr_result_ptr]
+        check_addr(target_addr, len(memory))
+        if memory[addr_left] > memory[addr_right]:
+            memory[target_addr] = 1
+        else:
+            memory[target_addr] = 0
+        return
 
     raise ValueError(f"Неподдерживаемый код операции {opcode}")
 
@@ -162,8 +189,10 @@ def main(argv=None):
     with open(args.dump_path, "w", encoding="utf-8") as out_f:
         json.dump(dump_data, out_f, indent=2, ensure_ascii=False)
 
-    print(f"Выполнение завершено. Дамп сохранён в '{args.dump_path}' "
-          "(адреса {start}..{end - 1})")
+    print(
+        f"Выполнение завершено. Дамп сохранён в '{args.dump_path}' "
+        f"(адреса {start}..{end - 1})"
+    )
     return 0
 
 
