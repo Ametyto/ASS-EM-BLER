@@ -1,4 +1,4 @@
-# УВМ — Вариант №21 (Этапы 1—4)
+# УВМ — Вариант №21 (Этапы 1—5)
 
 ## Язык ассемблера (формат JSON)
 
@@ -18,14 +18,25 @@
   - `"c"` — адрес второго операнда (поле `C`, биты 17—27)
   - `"d"` — адрес-указатель результата (поле `D`, биты 28—38)
 
-## Запуск (Этап 4)
+## Запуск (Этап 5)
 
-1. Скомпилировать тестовую программу операции `>`:
+Первый вектор размещён по адресам `400..404`, второй — по адресам `410..414`, ячейка-указатель целевого адреса — `420`. Результат поэлементного сравнения `>` записывается обратно в `400..404`.
+
+### Пример 1 (`vec_gt_1.json`)
 
 ```bash
-python src/assembler.py tests/test_gt.json test_gt.bin --test
+python src/assembler.py tests/vec_gt_1.json vec_gt_1.bin --test
+python src/interpreter.py vec_gt_1.bin dump_vec_1.json 400:405
 ```
-2. Запустить интерпретатор и сохранить дамп памяти (например, для адресов 310:313):
+### Пример 2 (`vec_gt_2.json`)
+
 ```bash
-python src/interpreter.py test_gt.bin dump_gt.json 310:313
+python src/assembler.py tests/vec_gt_2.json vec_gt_2.bin --test
+python src/interpreter.py vec_gt_2.bin dump_vec_2.json 400:405
+```
+### Пример 3 (`vec_gt_3.json`)
+
+```bash
+python src/assembler.py tests/vec_gt_3.json vec_gt_3.bin --test
+python src/interpreter.py vec_gt_3.bin dump_vec_3.json 400:405
 ```

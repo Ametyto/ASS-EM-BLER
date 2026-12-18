@@ -1,0 +1,28 @@
+[
+  {"op": "load_const", "value": 0, "addr": 400},
+  {"op": "load_const", "value": 12, "addr": 401},
+  {"op": "load_const", "value": 25, "addr": 402},
+  {"op": "load_const", "value": 0, "addr": 403},
+  {"op": "load_const", "value": 99, "addr": 404},
+
+  {"op": "load_const", "value": 1, "addr": 410},
+  {"op": "load_const", "value": 12, "addr": 411},
+  {"op": "load_const", "value": 30, "addr": 412},
+  {"op": "load_const", "value": 5, "addr": 413},
+  {"op": "load_const", "value": 99, "addr": 414},
+
+  {"op": "load_const", "value": 400, "addr": 420},
+  {"op": "gt", "b": 400, "c": 410, "d": 420},
+
+  {"op": "load_const", "value": 401, "addr": 420},
+  {"op": "gt", "b": 401, "c": 411, "d": 420},
+
+  {"op": "load_const", "value": 402, "addr": 420},
+  {"op": "gt", "b": 402, "c": 412, "d": 420},
+
+  {"op": "load_const", "value": 403, "addr": 420},
+  {"op": "gt", "b": 403, "c": 413, "d": 420},
+
+  {"op": "load_const", "value": 404, "addr": 420},
+  {"op": "gt", "b": 404, "c": 414, "d": 420}
+]
